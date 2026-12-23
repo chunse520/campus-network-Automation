@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Campus Portal Auto Login",
+  "version": "1.0.0",
+  "description": "Clicks the saved campus portal login and closes only its dedicated tab after confirmed success.",
+  "permissions": ["tabs"],
+  "host_permissions": ["http://10.8.8.117/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://10.8.8.117/srun_portal_pc*",
+        "http://10.8.8.117/srun_portal_success*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
